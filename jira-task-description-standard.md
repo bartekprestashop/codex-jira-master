@@ -137,6 +137,34 @@ Jezeli ktos doda komentarz z dodatkowymi informacjami:
 
 Jezeli uzytkownik poprawi opis bez komentarza, automatyzacja tez moze dzialac, ale preferowana sciezka po prosbie o doprecyzowanie to odpowiedz w komentarzu.
 
+## Komentarze motywujace przy gotowosci na produkcje
+
+Automatyzacja moze dodac krotki, naturalny komentarz motywujacy, jezeli zadanie przejdzie do statusu oznaczajacego gotowosc na produkcje, np. `Gotowe na prod`, `Gotowe na PROD`, `Ready for prod`, `Ready for production`, `Do wdrozenia na prod` albo `Do wdrożenia na prod`.
+
+Zasady:
+
+- komentarz dodajemy tylko raz dla jednego zadania,
+- komentarz ma brzmiec naturalnie, jak krotka wiadomosc od osoby z zespolu,
+- nie uzywamy za kazdym razem tego samego tekstu,
+- wybieramy losowo albo rotacyjnie jeden wariant z puli zapisanej w `jira-task-automation-state.json`,
+- nie dodajemy komentarza, jezeli reporterem albo autorem zadania jest `Bartek hub.Tech`,
+- nie dodajemy komentarza, jezeli ostatni podobny komentarz zostal juz dodany przez automatyzacje.
+
+Przyklady dopuszczalnego tonu:
+
+- Super, fajnie dopiete. Dzieki za sprawne domkniecie tematu.
+- Bardzo dobrze to wyglada, dzieki za doprowadzenie zadania do konca.
+- Elegancko, zadanie wyglada na dopiete i gotowe do kolejnego kroku.
+- Dobra robota, wyglada to klarownie i gotowo na prod.
+- Dzieki, fajnie doprowadzone do finalu.
+
+W pamieci zadania warto zapisac:
+
+- `motivationalCommentAction` - np. `added`, `skipped_internal_account`, `skipped_already_added`, `not_applicable`,
+- `motivationalCommentId` - ID komentarza dodanego przez automatyzacje,
+- `lastSeenStatusName` - ostatni znany status zadania,
+- `lastMotivationalCommentAt` - czas dodania komentarza.
+
 ## Pamiec automatyzacji
 
 Automatyzacja powinna utrzymywac lokalny stan przetwarzania zadan w pliku `jira-task-automation-state.json`.
@@ -179,6 +207,10 @@ Dla kazdego zadania zapisujemy:
 - `commentIds` - lista komentarzy dodanych przez automatyzacje,
 - `descriptionVersionTag` - znacznik wersji struktury, np. `onlybio-description-v1`,
 - `priorityAction` - informacja, czy priorytet zostal podniesiony albo zostal bez zmian,
+- `motivationalCommentAction` - informacja, czy dodano albo pominieto komentarz motywujacy,
+- `motivationalCommentId` - ID komentarza motywujacego dodanego przez automatyzacje,
+- `lastSeenStatusName` - ostatni znany status zadania,
+- `lastMotivationalCommentAt` - kiedy dodano komentarz motywujacy,
 - `notes` - krotka notatka diagnostyczna.
 
 Logika cykliczna:
@@ -198,4 +230,5 @@ Logika cykliczna:
    - zapisz stan jako `structured`,
    - zapisz `descriptionVersionTag`.
 8. Jezeli tresc zadania dotyczy krytycznego obszaru zakupowego i priorytet to `Medium`, podnies priorytet na `High`.
-9. Przy kolejnych przebiegach sprawdzaj tylko zadania nowe, zmienione od ostatniego przetworzenia albo takie, ktore maja nowe komentarze.
+9. Jezeli zadanie przeszlo do statusu gotowosci na produkcje i nie jest zadaniem konta `Bartek hub.Tech`, dodaj jeden naturalny komentarz motywujacy z puli wariantow.
+10. Przy kolejnych przebiegach sprawdzaj tylko zadania nowe, zmienione od ostatniego przetworzenia albo takie, ktore maja nowe komentarze.

@@ -26,6 +26,42 @@
     "updateDescriptionFromNewComments": true,
     "naturalCommentTone": true,
     "gitCommitsEnabled": false,
+    "motivationalComments": {
+      "enabled": true,
+      "triggerStatusNames": [
+        "Gotowe na prod",
+        "Gotowe na PROD",
+        "Ready for prod",
+        "Ready for production",
+        "Do wdrozenia na prod",
+        "Do wdrożenia na prod"
+      ],
+      "skipForDisplayNames": ["Bartek hub.Tech"],
+      "commentOnlyOncePerIssue": true,
+      "style": "natural, krotko, po ludzku, bez brzmienia automatu",
+      "templates": [
+        "Super, fajnie dopiete. Dzieki za sprawne domkniecie tematu.",
+        "Bardzo dobrze to wyglada, dzieki za doprowadzenie zadania do konca.",
+        "Super robota, temat wyglada na gotowy do spokojnego wrzucenia dalej.",
+        "Dzieki, dobrze przygotowane. Fajnie, ze udalo sie to zamknac.",
+        "Elegancko, zadanie wyglada na dopiete i gotowe do kolejnego kroku.",
+        "Super, dzieki za konkretne domkniecie tematu.",
+        "Bardzo fajnie ogarniete, mozemy isc z tym dalej.",
+        "Dobra robota, wyglada to klarownie i gotowo na prod.",
+        "Super, dzieki za sprawne przeprowadzenie tego przez caly proces.",
+        "Fajnie zamkniete, wyglada na gotowe do wdrozenia.",
+        "Dzieki, temat jest ladnie uporzadkowany i gotowy do puszczenia dalej.",
+        "Super wykonanie, doceniam sprawne domkniecie zadania.",
+        "Wyglada dobrze, dzieki za dopilnowanie szczegolow.",
+        "Bardzo dobrze, zadanie wyglada na gotowe i bez otwartych znakow zapytania.",
+        "Dzieki, fajnie doprowadzone do finalu.",
+        "Super, wszystko wyglada gotowo po tej stronie.",
+        "Dobra robota, temat mozna spokojnie przekazac dalej.",
+        "Fajnie to wyszlo, dzieki za szybkie dopiecie.",
+        "Super, zadanie wyglada na zamkniete w dobrym standardzie.",
+        "Dzieki za ogarniecie, wyglada dobrze i mozemy isc dalej."
+      ]
+    },
     "priorityEscalation": {
       "enabled": true,
       "from": "Medium",
@@ -63,6 +99,23 @@
       "descriptionVersionTag": "onlybio-description-v1",
       "priorityAction": "escalated_medium_to_high",
       "notes": "Opis byl juz ustrukturyzowany. Zadanie dotyczy koszyka i performance, wiec priorytet podniesiono z Medium na High. Nie dodawac prosb o doprecyzowanie dla Bartek hub.Tech."
+    },
+    "ONLY-472": {
+      "issueKey": "ONLY-472",
+      "projectKey": "ONLY",
+      "summary": "Jak dzialaja zwroty - instrukcja",
+      "reporterDisplayName": "Bartek hub.Tech",
+      "creatorDisplayName": "Bartek hub.Tech",
+      "lastSeenUpdated": "2026-06-02T11:15:46.750+0200",
+      "lastProcessedAt": "2026-06-02T11:17:55+0200",
+      "lastSeenCommentIds": [],
+      "usedCommentIds": [],
+      "descriptionState": "too_general",
+      "lastAction": "comment_skipped_internal_account",
+      "commentIds": [],
+      "descriptionVersionTag": null,
+      "priorityAction": "unchanged",
+      "notes": "Opis zawiera glownie zalaczone obrazy i nie daje pewnego zakresu do ustrukturyzowania. Nie dodano prosby o doprecyzowanie, bo reporterem i autorem jest Bartek hub.Tech."
     }
   }
 }
