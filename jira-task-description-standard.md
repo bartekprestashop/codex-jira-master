@@ -141,23 +141,19 @@ Jezeli uzytkownik poprawi opis bez komentarza, automatyzacja tez moze dzialac, a
 
 Automatyzacja powinna utrzymywac lokalny stan przetwarzania zadan w pliku `jira-task-automation-state.json`.
 
+Automatyzacja nie analizuje zadan starszych niz ustalone progi:
+
+- `ONLY-470` dla projektu `ONLY`,
+- `SEOO-7` dla projektu `SEOO` / SEO,
+- `STAR-166` dla projektu `STAR` / STARS.
+
+Oznacza to, ze pomijamy klucze z numerem nizszym niz prog danego projektu, nawet jezeli zostaly ostatnio zaktualizowane albo maja nowe komentarze.
+
 ## Harmonogram monitorowania
 
 Monitorowanie Jiry powinno dzialac w godzinach 7:00-16:00 czasu Europe/Warsaw, co 5 minut.
 
 Poza tym zakresem automatyzacja nie powinna dodawac komentarzy, edytowac opisow ani zmieniac priorytetow.
-
-## Zasada commitowania
-
-Zmiany w plikach konfiguracyjnych, standardach i pamieci automatyzacji powinny byc commitowane w Git przynajmniej raz dziennie.
-
-Domyslna praktyka:
-
-- jezeli sa zmiany w repozytorium, wykonaj jeden dzienny commit,
-- commit powinien obejmowac pliki zwiazane z ta automatyzacja,
-- przed commitem sprawdz status repozytorium,
-- jezeli w repozytorium sa zmiany wygladajace na niezwiązane z automatyzacja, nie dodawaj ich bez swiadomej decyzji,
-- przykladowy komunikat: `Update Jira automation state and standards`.
 
 Dla kazdego zadania zapisujemy:
 
@@ -188,17 +184,18 @@ Dla kazdego zadania zapisujemy:
 Logika cykliczna:
 
 1. Pobierz zadania z wybranych projektow.
-2. Dla kazdego zadania pobierz aktualny opis, date aktualizacji i komentarze.
-3. Pomin zadanie, jezeli `lastSeenUpdated` nie zmienilo sie od ostatniego przetworzenia, nie ma nowych komentarzy i `descriptionState` to `structured`.
-4. Jezeli sa nowe komentarze z dodatkowymi informacjami, uzyj ich do aktualizacji opisu zadania.
-5. Jezeli opis jest pusty albo zbyt ogolny:
+2. Pomin zadania starsze niz ustalone progi, np. `ONLY-470`, `SEOO-7` i `STAR-166`.
+3. Dla kazdego zadania pobierz aktualny opis, date aktualizacji i komentarze.
+4. Pomin zadanie, jezeli `lastSeenUpdated` nie zmienilo sie od ostatniego przetworzenia, nie ma nowych komentarzy i `descriptionState` to `structured`.
+5. Jezeli sa nowe komentarze z dodatkowymi informacjami, uzyj ich do aktualizacji opisu zadania.
+6. Jezeli opis jest pusty albo zbyt ogolny:
    - dodaj komentarz z prosba o doprecyzowanie,
    - popros o odpowiedz w komentarzu pod zadaniem,
    - ale nie dodawaj komentarza, jezeli reporterem albo autorem jest `Bartek hub.Tech`,
    - zapisz stan jako `missing` albo `too_general`.
-6. Jezeli opis jest wystarczajacy:
+7. Jezeli opis jest wystarczajacy:
    - przebuduj opis do standardowej struktury,
    - zapisz stan jako `structured`,
    - zapisz `descriptionVersionTag`.
-7. Jezeli tresc zadania dotyczy krytycznego obszaru zakupowego i priorytet to `Medium`, podnies priorytet na `High`.
-8. Przy kolejnych przebiegach sprawdzaj tylko zadania nowe, zmienione od ostatniego przetworzenia albo takie, ktore maja nowe komentarze.
+8. Jezeli tresc zadania dotyczy krytycznego obszaru zakupowego i priorytet to `Medium`, podnies priorytet na `High`.
+9. Przy kolejnych przebiegach sprawdzaj tylko zadania nowe, zmienione od ostatniego przetworzenia albo takie, ktore maja nowe komentarze.
