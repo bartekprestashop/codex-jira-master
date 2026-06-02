@@ -3,10 +3,12 @@
   "descriptionVersionTag": "onlybio-description-v1",
   "cloudId": "bfe963c2-2c3c-49eb-876d-034c4dde0160",
   "siteUrl": "https://onlybio.atlassian.net",
-  "projects": ["ONLY"],
+  "projects": ["AWS", "ONLY", "SEOO", "STAR"],
   "rules": {
     "skipDetailRequestCommentsForDisplayNames": ["Bartek hub.Tech"],
     "canStructureInternalAccountIssues": true,
+    "detailRequestsShouldAskForReplyInComment": true,
+    "updateDescriptionFromNewComments": true,
     "priorityEscalation": {
       "enabled": true,
       "from": "Medium",
@@ -36,6 +38,8 @@
       "creatorDisplayName": "Bartek hub.Tech",
       "lastSeenUpdated": "2026-06-02T09:53:55.476+0200",
       "lastProcessedAt": "2026-06-02T09:54:03+0200",
+      "lastSeenCommentIds": ["20682"],
+      "usedCommentIds": [],
       "descriptionState": "structured",
       "lastAction": "description_structured",
       "commentIds": ["20682"],

@@ -109,7 +109,29 @@ Czesc, opis zadania jest obecnie zbyt ogolny, zeby poprawnie przygotowac zakres 
 - czy sa linki do projektu, copy, regulaminu albo innych materialow,
 - na jakich urzadzeniach i przegladarkach trzeba to zweryfikowac.
 
-Po uzupelnieniu opisu mozna go przepisac do standardowej struktury: materialy, info do wdrozenia, opis dla programisty, opis dla testera i kryteria akceptacji.
+Odpowiedz prosze w komentarzu pod tym zadaniem. Na podstawie odpowiedzi uzupelnie opis i przepisze go do standardowej struktury: materialy, info do wdrozenia, opis dla programisty, opis dla testera i kryteria akceptacji.
+
+## Obsluga komentarzy
+
+Jezeli automatyzacja prosi o doprecyzowanie, powinna zawsze prosic o odpowiedz w komentarzu, a nie o reczna edycje opisu.
+
+Powod:
+
+- komentarz zostaje jako slad decyzji i kontekstu,
+- automatyzacja moze pozniej pobrac nowy komentarz,
+- na podstawie komentarza moze samodzielnie poprawic opis zgłoszenia,
+- zmniejszamy ryzyko, ze automatyzacja zapomni pierwotny kontekst albo poprawi opis bez uwzglednienia odpowiedzi.
+
+Jezeli ktos doda komentarz z dodatkowymi informacjami:
+
+1. Pobierz aktualny opis zadania.
+2. Pobierz nowe komentarze od ostatniego przetworzenia.
+3. Odrzuc komentarze dodane przez automatyzacje, jezeli sa tylko prosba o doprecyzowanie.
+4. Polacz tresc opisu z nowymi informacjami z komentarzy.
+5. Zaktualizuj opis zadania w standardowej strukturze.
+6. Zapisz w pamieci, ktore komentarze zostaly wykorzystane.
+
+Jezeli uzytkownik poprawi opis bez komentarza, automatyzacja tez moze dzialac, ale preferowana sciezka po prosbie o doprecyzowanie to odpowiedz w komentarzu.
 
 ## Pamiec automatyzacji
 
@@ -135,6 +157,8 @@ Dla kazdego zadania zapisujemy:
 - `reporterDisplayName` i `creatorDisplayName` - do reguly pomijania komentarzy dla `Bartek hub.Tech`,
 - `lastSeenUpdated` - data ostatniej zmiany zadania w Jirze,
 - `lastProcessedAt` - kiedy automatyzacja ostatnio analizowala zadanie,
+- `lastSeenCommentIds` - komentarze widziane przez automatyzacje,
+- `usedCommentIds` - komentarze, ktore zostaly wykorzystane do aktualizacji opisu,
 - `descriptionState` - aktualna ocena opisu:
   - `missing` - brak opisu,
   - `too_general` - opis zbyt ogolny,
@@ -145,6 +169,7 @@ Dla kazdego zadania zapisujemy:
   - `comment_requested_details`,
   - `comment_skipped_internal_account`,
   - `description_structured`,
+  - `description_updated_from_comment`,
 - `commentIds` - lista komentarzy dodanych przez automatyzacje,
 - `descriptionVersionTag` - znacznik wersji struktury, np. `onlybio-description-v1`,
 - `priorityAction` - informacja, czy priorytet zostal podniesiony albo zostal bez zmian,
@@ -153,14 +178,17 @@ Dla kazdego zadania zapisujemy:
 Logika cykliczna:
 
 1. Pobierz zadania z wybranych projektow.
-2. Pomin zadanie, jezeli `lastSeenUpdated` nie zmienilo sie od ostatniego przetworzenia i `descriptionState` to `structured`.
-3. Jezeli opis jest pusty albo zbyt ogolny:
+2. Dla kazdego zadania pobierz aktualny opis, date aktualizacji i komentarze.
+3. Pomin zadanie, jezeli `lastSeenUpdated` nie zmienilo sie od ostatniego przetworzenia, nie ma nowych komentarzy i `descriptionState` to `structured`.
+4. Jezeli sa nowe komentarze z dodatkowymi informacjami, uzyj ich do aktualizacji opisu zadania.
+5. Jezeli opis jest pusty albo zbyt ogolny:
    - dodaj komentarz z prosba o doprecyzowanie,
+   - popros o odpowiedz w komentarzu pod zadaniem,
    - ale nie dodawaj komentarza, jezeli reporterem albo autorem jest `Bartek hub.Tech`,
    - zapisz stan jako `missing` albo `too_general`.
-4. Jezeli opis jest wystarczajacy:
+6. Jezeli opis jest wystarczajacy:
    - przebuduj opis do standardowej struktury,
    - zapisz stan jako `structured`,
    - zapisz `descriptionVersionTag`.
-5. Jezeli tresc zadania dotyczy krytycznego obszaru zakupowego i priorytet to `Medium`, podnies priorytet na `High`.
-6. Przy kolejnych przebiegach sprawdzaj tylko zadania nowe albo zmienione od ostatniego przetworzenia.
+7. Jezeli tresc zadania dotyczy krytycznego obszaru zakupowego i priorytet to `Medium`, podnies priorytet na `High`.
+8. Przy kolejnych przebiegach sprawdzaj tylko zadania nowe, zmienione od ostatniego przetworzenia albo takie, ktore maja nowe komentarze.
