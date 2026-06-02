@@ -101,7 +101,11 @@ Krotki opis, co ma zostac wdrozone i jaki problem rozwiazuje zmiana.
 
 ## Przykladowy komentarz, gdy opis jest zbyt ogolny
 
-Czesc, opis zadania jest obecnie zbyt ogolny, zeby poprawnie przygotowac zakres dla programisty i testera. Prosze doprecyzuj:
+Komentarze automatyzacji powinny brzmiec naturalnie i pomocnie, jak normalna wiadomosc od osoby z zespolu. Unikamy sztywnego, formularzowego tonu i nie wklejamy zbyt dlugiej listy pytan, jezeli wystarcza 2-4 konkretne punkty.
+
+Przyklad:
+
+Czesc, potrzebuje jeszcze kilku szczegolow, zeby dobrze ulozyc to zadanie dla programisty i testera. Doprecyzuj prosze w komentarzu:
 
 - jaki konkretnie obszar lub scenariusz ma zostac sprawdzony albo zmieniony,
 - jakie jest oczekiwane zachowanie,
@@ -136,6 +140,12 @@ Jezeli uzytkownik poprawi opis bez komentarza, automatyzacja tez moze dzialac, a
 ## Pamiec automatyzacji
 
 Automatyzacja powinna utrzymywac lokalny stan przetwarzania zadan w pliku `jira-task-automation-state.json`.
+
+## Harmonogram monitorowania
+
+Monitorowanie Jiry powinno dzialac w godzinach 7:00-16:00 czasu Europe/Warsaw, co 5 minut.
+
+Poza tym zakresem automatyzacja nie powinna dodawac komentarzy, edytowac opisow ani zmieniac priorytetow.
 
 ## Zasada commitowania
 
