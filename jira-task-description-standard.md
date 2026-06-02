@@ -1,0 +1,166 @@
+# Standard opisu zadan Jira
+
+Ten standard sluzy do wstepnej oceny i porzadkowania opisow zadan w projektach Jira.
+
+## Kiedy opis jest wystarczajacy
+
+Opis zadania mozna uporzadkowac, jezeli zawiera przynajmniej:
+
+- cel biznesowy lub uzytkowy zadania,
+- zakres zmiany albo problem do rozwiazania,
+- oczekiwane zachowanie po wdrozeniu,
+- kontekst techniczny lub projektowy, jezeli jest istotny,
+- materialy pomocnicze, np. Figma, copy, regulamin, linki,
+- informacje potrzebne do testow.
+
+Jezeli opis nie pozwala jasno odpowiedziec, co ma zostac zmienione, gdzie, po co i jak sprawdzic rezultat, nalezy dodac komentarz z prosba o doprecyzowanie.
+
+Wyjatek: jezeli autorem albo reporterem zadania jest `Bartek hub.Tech`, nie dodajemy komentarza z prosba o doprecyzowanie, zeby nie tworzyc sytuacji, w ktorej autor pisze sam do siebie. W takim przypadku mozna nadal uporzadkowac i rozbudowac opis zadania, jezeli dostepna tresc pozwala sensownie przygotowac strukture.
+
+## Eskalacja priorytetu
+
+Jezeli zadanie dotyczy problematycznego albo krytycznego obszaru zakupowego, automatyzacja powinna podniesc priorytet z `Medium` na wyzszy poziom.
+
+Obszary traktowane jako krytyczne:
+
+- koszyk,
+- dodawanie do koszyka,
+- checkout / skladanie zamowienia,
+- platnosci,
+- dostawy,
+- naliczanie cen, rabatow albo promocji,
+- podsumowanie zamowienia,
+- logowanie lub rejestracja, jezeli blokuje zakup.
+
+Domyslna akcja: jezeli aktualny priorytet to `Medium`, zmien go na `High`. Jezeli priorytet jest juz `High` albo wyzszy, nie obnizaj go i nie zmieniaj bez potrzeby.
+
+Do notatki diagnostycznej warto dopisac, ktory obszar spowodowal eskalacje, np. `Eskalacja: koszyk / performance koszyka`.
+
+## Proponowana struktura opisu
+
+### Projekt i materialy
+
+- Projekt:
+- Copy:
+- Dodatkowe materialy:
+- Uwagi od zespolu:
+
+### Info do wdrozenia
+
+- Modul / obszar:
+- SQL / migracje:
+- Sciezki techniczne:
+- Zaleznosci:
+
+### Opis dla programisty
+
+#### Cel
+
+Krotki opis, co ma zostac wdrozone i jaki problem rozwiazuje zmiana.
+
+#### Zakres prac
+
+- elementy UI lub logiki do wdrozenia,
+- obsluga wariantow desktop / mobile,
+- integracje lub dane dynamiczne,
+- stany hover, focus, empty, loading, error, jezeli dotyczy,
+- wymagania dostepnosci, np. focusy, aria-labels.
+
+#### Uwagi techniczne
+
+- zgodnosc z aktualnym stackiem,
+- niezaleznosc i reuzywalnosc modulu,
+- zgodnosc z istniejacym stylingiem,
+- wymagania wydajnosciowe lub responsywnosc.
+
+### Opis dla testera
+
+#### Co przetestowac
+
+- glowne scenariusze uzytkownika,
+- warianty danych,
+- przypadki brzegowe,
+- zachowanie na desktop i mobile,
+- zgodnosc z projektem graficznym i copy.
+
+#### Srodowiska i urzadzenia
+
+- Chrome desktop,
+- Safari iOS,
+- Chrome Android,
+- responsive od 320px+,
+- inne przegladarki lub urzadzenia, jezeli wymagane.
+
+#### Kryteria akceptacji
+
+- uzytkownik widzi oczekiwany efekt,
+- funkcjonalnosc dziala zgodnie z zalozeniami,
+- nie ma regresji w powiazanych obszarach,
+- widok jest zgodny z projektem i responsywny,
+- testy obejmuja wskazane przegladarki i urzadzenia.
+
+## Przykladowy komentarz, gdy opis jest zbyt ogolny
+
+Czesc, opis zadania jest obecnie zbyt ogolny, zeby poprawnie przygotowac zakres dla programisty i testera. Prosze doprecyzuj:
+
+- jaki konkretnie obszar lub scenariusz ma zostac sprawdzony albo zmieniony,
+- jakie jest oczekiwane zachowanie,
+- jakie sa obecne problemy lub ryzyka,
+- czy sa linki do projektu, copy, regulaminu albo innych materialow,
+- na jakich urzadzeniach i przegladarkach trzeba to zweryfikowac.
+
+Po uzupelnieniu opisu mozna go przepisac do standardowej struktury: materialy, info do wdrozenia, opis dla programisty, opis dla testera i kryteria akceptacji.
+
+## Pamiec automatyzacji
+
+Automatyzacja powinna utrzymywac lokalny stan przetwarzania zadan w pliku `jira-task-automation-state.json`.
+
+## Zasada commitowania
+
+Zmiany w plikach konfiguracyjnych, standardach i pamieci automatyzacji powinny byc commitowane w Git przynajmniej raz dziennie.
+
+Domyslna praktyka:
+
+- jezeli sa zmiany w repozytorium, wykonaj jeden dzienny commit,
+- commit powinien obejmowac pliki zwiazane z ta automatyzacja,
+- przed commitem sprawdz status repozytorium,
+- jezeli w repozytorium sa zmiany wygladajace na niezwiązane z automatyzacja, nie dodawaj ich bez swiadomej decyzji,
+- przykladowy komunikat: `Update Jira automation state and standards`.
+
+Dla kazdego zadania zapisujemy:
+
+- `issueKey` - klucz zadania, np. `ONLY-470`,
+- `projectKey` - projekt Jira,
+- `summary` - tytul zadania z ostatniego sprawdzenia,
+- `reporterDisplayName` i `creatorDisplayName` - do reguly pomijania komentarzy dla `Bartek hub.Tech`,
+- `lastSeenUpdated` - data ostatniej zmiany zadania w Jirze,
+- `lastProcessedAt` - kiedy automatyzacja ostatnio analizowala zadanie,
+- `descriptionState` - aktualna ocena opisu:
+  - `missing` - brak opisu,
+  - `too_general` - opis zbyt ogolny,
+  - `ready_to_structure` - opis wystarczajacy do uporzadkowania,
+  - `structured` - opis zostal uporzadkowany,
+- `lastAction` - ostatnia wykonana akcja:
+  - `none`,
+  - `comment_requested_details`,
+  - `comment_skipped_internal_account`,
+  - `description_structured`,
+- `commentIds` - lista komentarzy dodanych przez automatyzacje,
+- `descriptionVersionTag` - znacznik wersji struktury, np. `onlybio-description-v1`,
+- `priorityAction` - informacja, czy priorytet zostal podniesiony albo zostal bez zmian,
+- `notes` - krotka notatka diagnostyczna.
+
+Logika cykliczna:
+
+1. Pobierz zadania z wybranych projektow.
+2. Pomin zadanie, jezeli `lastSeenUpdated` nie zmienilo sie od ostatniego przetworzenia i `descriptionState` to `structured`.
+3. Jezeli opis jest pusty albo zbyt ogolny:
+   - dodaj komentarz z prosba o doprecyzowanie,
+   - ale nie dodawaj komentarza, jezeli reporterem albo autorem jest `Bartek hub.Tech`,
+   - zapisz stan jako `missing` albo `too_general`.
+4. Jezeli opis jest wystarczajacy:
+   - przebuduj opis do standardowej struktury,
+   - zapisz stan jako `structured`,
+   - zapisz `descriptionVersionTag`.
+5. Jezeli tresc zadania dotyczy krytycznego obszaru zakupowego i priorytet to `Medium`, podnies priorytet na `High`.
+6. Przy kolejnych przebiegach sprawdzaj tylko zadania nowe albo zmienione od ostatniego przetworzenia.

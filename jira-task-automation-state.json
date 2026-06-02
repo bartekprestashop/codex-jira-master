@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "descriptionVersionTag": "onlybio-description-v1",
+  "cloudId": "bfe963c2-2c3c-49eb-876d-034c4dde0160",
+  "siteUrl": "https://onlybio.atlassian.net",
+  "projects": ["ONLY"],
+  "rules": {
+    "skipDetailRequestCommentsForDisplayNames": ["Bartek hub.Tech"],
+    "canStructureInternalAccountIssues": true,
+    "priorityEscalation": {
+      "enabled": true,
+      "from": "Medium",
+      "to": "High",
+      "criticalAreas": [
+        "koszyk",
+        "dodawanie do koszyka",
+        "checkout",
+        "skladanie zamowienia",
+        "platnosci",
+        "dostawy",
+        "ceny",
+        "rabaty",
+        "promocje",
+        "podsumowanie zamowienia",
+        "logowanie blokujace zakup",
+        "rejestracja blokujaca zakup"
+      ]
+    }
+  },
+  "issues": {
+    "ONLY-470": {
+      "issueKey": "ONLY-470",
+      "projectKey": "ONLY",
+      "summary": "Weryfikacja poprawnosci dzialania koszyka",
+      "reporterDisplayName": "Bartek hub.Tech",
+      "creatorDisplayName": "Bartek hub.Tech",
+      "lastSeenUpdated": "2026-06-02T09:53:55.476+0200",
+      "lastProcessedAt": "2026-06-02T09:54:03+0200",
+      "descriptionState": "structured",
+      "lastAction": "description_structured",
+      "commentIds": ["20682"],
+      "descriptionVersionTag": "onlybio-description-v1",
+      "priorityAction": "eligible_for_escalation_if_current_priority_is_medium",
+      "notes": "Opis uzupelniony po pierwszym komentarzu i ustrukturyzowany bez dodawania kolejnego komentarza, bo reporter i creator to Bartek hub.Tech. Zadanie dotyczy koszyka, wiec kwalifikuje sie do eskalacji priorytetu z Medium na High."
+    }
+  }
+}
